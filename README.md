@@ -1,5 +1,7 @@
 # Roster
 
+By **Ryu Han Seong (류한성)** · [@rhydcdc](https://github.com/rhydcdc)
+
 *Neuron rosters fixed before each FFN layer, sharing-aware post-training, and real-time non-grid 5-tier tiling, for pure-`bf16` FFN acceleration at batch size 1 and at large batches.*
 
 순수 `bf16` FFN 가속 아키텍처다 (양자화 없음). 평균 <b>13.52%</b>의 뉴런만 켜고, 시험 정확도는 베이스 대비 **99.77%** (90.81%, 베이스 91.02%)다. 배치 크기와 무관하게 출력이 같다 (`1* = 0%`).
@@ -11,6 +13,8 @@ RTX 4060에서 잰 4층 합계다 (3라운드 교대 CUDA Graph).
 - **`d = 1,024`, 같은 배치:** GPU의 FFN만 잰 값으로 **3.00× / 3.83× / 4.32×** (이 폭에서는 어텐션이 짧아 타일 계획 시간을 다 숨기지 못한다)
 
 검증 범위: 실험 모델은 Fashion-MNIST 4층 SwiGLU FFN(`d = 1,024`, 뉴런 4,096개)이다. `d = 4,096` 수치는 같은 출석부와 활성 비율을 대형 LLM 층 폭에 적용해 커널 속도를 잰 것이다.
+
+**측정 기준:** "어텐션 중첩 E2E"는 전체 모델을 동시에 실행해 잰 값이 아니라, FFN·계획·전송·어텐션 시간을 따로 재서 계산한 FFN 배속의 추정값이다. (The attention-overlapped "E2E" results are estimated FFN speedups based on separately timed components, not a concurrent full-model run.)
 
 - **쇼케이스 (9장면 슬라이드 · KO/EN):** https://rhydcdc.github.io/Roster/showcase.html
 - **직관 가이드 (탭 5개):** https://rhydcdc.github.io/Roster/
